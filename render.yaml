@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: neuronka
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: VITE_CONTACT_EMAIL
+        sync: false
